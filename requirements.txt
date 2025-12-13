@@ -1,0 +1,37 @@
+# LlamaIndex modules
+llama-index-core
+llama-index-readers-json
+llama-index-llms-ollama
+llama-index-llms-openai
+llama-index-llms-openai_like
+llama-index-readers-file
+llama-index-embeddings-huggingface
+llama-index-readers-web
+llama-index-vector-stores-faiss
+llama-index-llms-lmstudio
+sentence-transformers
+faiss-cpu
+
+
+# FastAPI stack
+fastapi>=0.109.1
+uvicorn
+pydantic
+
+# Document parsers
+python-docx
+pypdf
+
+# Ollama client
+ollama
+
+# Utils
+ipython
+reportlab
+openpyxl
+
+# Web search / scraping
+duckduckgo_search
+browser-use
+playwright
+langchain_community

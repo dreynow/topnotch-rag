@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.env
+
+# SQLite memory
+*.db
+*.sqlite
+*.sqlite3
+
+# LlamaIndex / FAISS storage
+storage_content/
+storage_typesense/
+storage_*/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
