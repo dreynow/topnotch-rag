@@ -13,6 +13,8 @@ from .config import MODEL_NAME, DATA_STORAGE_PAIRS
 from .cache import query_engine_cache
 from .validation import validate_json
 
+from .chunking import Chunker
+
 async def init_index():
     device = "cpu"
     print(f"***Using device: {device} (CPU)")
@@ -30,9 +32,6 @@ async def init_index():
         device=device,
         embed_batch_size=32
     )
-
-    Settings.chunk_size = 2048
-    Settings.chunk_overlap = 200
 
     for data_dir, persist_dir in DATA_STORAGE_PAIRS:
         try:
@@ -66,7 +65,6 @@ async def init_index():
                 dimension = 384
                 faiss_index = faiss.IndexFlatL2(dimension)
                 vector_store = FaissVectorStore(faiss_index=faiss_index)
-                index = VectorStoreIndex.from_documents(documents, vector_store=vector_store, show_progress=True)
 
                 os.makedirs(persist_dir, exist_ok=True)
                 index.storage_context.persist(persist_dir=persist_dir)
